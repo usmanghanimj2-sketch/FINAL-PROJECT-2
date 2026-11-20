@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AN Royal PG /Hostel/Hotel | Find Your Perfect Stay</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2A1B3D">
+<link rel="apple-touch-icon" href="icon-512.png">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #1E132C;
+    color: #222;
+}
+
+.hidden {
+    display: none !important;
+}
+
+header {
+    background: #2A1B3D;
+    color: #FF5A5F;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 60px;
+    font-weight: bold;
+    font-family: 'INSTRUMENT SERIF', GEORGIA, cursive; 
+    font-style: italic;
+}
+
+.logo p {
+    font-size: 30px;
+    margin-top: 5px;
+    font-family: 'INSTRUMENT SERIF', GEORGIA, cursive; 
+    font-style: italic;
+    text-align: center;
+}
+
+nav a {
+    color: #fffcfe;
+    text-decoration: none;
+    margin-left: 30px;
+    font-size: 30px;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #FF5A5F;
+}
+
+#installAppBtn {
+    color: #FF5A5F;
+    font-weight: bold;
+    border: 1.5px solid #FF5A5F;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 20px;
+}
+
+#installAppBtn:hover {
+    background: #FF5A5F;
+    color: #ffffff;
+}
+
+.hero {
+    background: 
+        linear-gradient(
+            90deg, 
+            rgba(42, 27, 61, 0.93) 0%, 
+            rgba(68, 49, 141, 0.79) 48%, 
+            rgba(68, 49, 141, 0.19) 100%
+        ),
+        url("hero img.jpg") center/cover;
+    color: #ffffff;
+    padding: 260px 5% 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 50px;
+    margin-bottom: 10px;
+    font-family: 'INSTRUMENT SERIF', GEORGIA, cursive;
+    font-style: italic;
+    color: #E2E8F0;
+}
+
+.hero p {
+    font-size: 25px;
+    margin-bottom: 20px;
+    font-weight: bold;
+    font-family: 'INSTRUMENT SERIF', GEORGIA, cursive;
+    color: #CBD5E1;
+}
+
+.looking-text {
+    font-size: 26px !important;
+    color: #FF5A5F !important;
+    letter-spacing: 1px;
+    margin-top: 15px;
+    margin-bottom: 18px !important;
+    text-transform: uppercase;
+}
+
+/* Side-by-side Button Container */
+.btn-group {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* Transparent Ghost Buttons */
+.open-btn {
+    background-color: transparent;
+    color: #ffffff;
+    border: 2px solid #FF5A5F;
+    padding: 14px 34px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+.open-btn:hover {
+    background-color: #FF5A5F;
+    color: #ffffff;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(255, 90, 95, 0.4);
+}
+
+.status-notice {
+    margin-top: 18px;
+    background: rgba(42, 27, 61, 0.9);
+    border: 1px solid #FF5A5F;
+    color: #FF5A5F;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* Half-Screen Popup Overlay & Drawer */
+.popup-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 10, 25, 0.8);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    z-index: 3000;
+}
+
+.half-popup {
+    width: 100%;
+    height: 74vh;
+    min-height: 480px;
+    background: linear-gradient(135deg, #2A1B3D 0%, #1E132C 100%);
+    border-top: 3px solid #FF5A5F;
+    border-radius: 28px 28px 0 0;
+    padding: 26px 6%;
+    color: #ffffff;
+    position: relative;
+    box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.6);
+    animation: slideUp 0.35s ease-out;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+}
+
+.close-popup {
+    position: absolute;
+    top: 16px;
+    right: 26px;
+    background: transparent;
+    border: none;
+    color: #CBD5E1;
+    font-size: 34px;
+    cursor: pointer;
+    transition: color 0.2s ease;
+    z-index: 10;
+}
+
+.close-popup:hover {
+    color: #FF5A5F;
+}
+
+/* Branch Selector Tabs at Top of Popup */
+.branch-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-right: 40px;
+}
+
+.branch-bar-label {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #94A3B8;
+    font-weight: bold;
+    margin-right: 6px;
+}
+
+.branch-tab {
+    background: rgba(255, 255, 255, 0.06);
+    color: #E2E8F0;
+    border: 1px solid rgba(255, 90, 95, 0.4);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.branch-tab:hover {
+    background: rgba(255, 90, 95, 0.2);
+}
+
+.branch-tab.active {
+    background: #FF5A5F;
+    color: #ffffff;
+    border-color: #FF5A5F;
+    box-shadow: 0 4px 12px rgba(255, 90, 95, 0.35);
+}
+
+.branch-tab.unavailable-tab {
+    opacity: 0.65;
+    border-style: dashed;
+}
+
+.unavailable-banner {
+    background: rgba(255, 90, 95, 0.14);
+    border: 1px solid #FF5A5F;
+    color: #ffb3b6;
+    padding: 14px 18px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* 2-Column Layout inside Popup */
+.popup-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 35px;
+    align-items: center;
+    flex: 1;
+}
+
+/* Left Side: Image Gallery */
+.popup-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.main-popup-img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 16px;
+    border: 2px solid rgba(255, 90, 95, 0.4);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.thumb-row {
+    display: flex;
+    gap: 10px;
+}
+
+.thumb-img {
+    width: 80px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 8px;
+    cursor: pointer;
+    opacity: 0.6;
+    border: 2px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.thumb-img:hover,
+.thumb-img.active {
+    opacity: 1;
+    border-color: #FF5A5F;
+    transform: scale(1.05);
+}
+
+/* Right Side: Details */
+.popup-details {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.popup-header h2 {
+    font-size: 28px;
+    color: #FF5A5F;
+    font-family: 'INSTRUMENT SERIF', GEORGIA, cursive;
+    font-style: italic;
+    margin-bottom: 4px;
+}
+
+.branch-location {
+    font-size: 14px;
+    color: #38BDF8;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.popup-header p {
+    font-size: 14px;
+    color: #CBD5E1;
+}
+
+/* Sharing & Pricing Cards */
+.sharing-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #94A3B8;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.sharing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.sharing-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    padding: 10px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.sharing-card:hover {
+    border-color: rgba(255, 90, 95, 0.6);
+    transform: translateY(-2px);
+}
+
+.sharing-card.selected {
+    background: rgba(255, 90, 95, 0.16);
+    border-color: #FF5A5F;
+    box-shadow: 0 4px 15px rgba(255, 90, 95, 0.25);
+}
+
+.sharing-type {
+    font-size: 14px;
+    font-weight: bold;
+    color: #ffffff;
+    margin-bottom: 4px;
+}
+
+.sharing-price {
+    font-size: 19px;
+    font-weight: bold;
+    color: #FF5A5F;
+}
+
+.sharing-price span {
+    font-size: 12px;
+    color: #CBD5E1;
+    font-weight: normal;
+}
+
+.sharing-note {
+    font-size: 11px;
+    color: #94A3B8;
+    margin-top: 3px;
+}
+
+/* Amenities List */
+.popup-features {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.feature-box {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 90, 95, 0.25);
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #F8FAFC;
+}
+
+.popup-actions {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+}
+
+.cta-btn {
+    background: #FF5A5F;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 11px 22px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 15px;
+    transition: background 0.3s ease;
+}
+
+.cta-btn:hover {
+    background: #e0484d;
+}
+
+.cta-whatsapp {
+    background: transparent;
+    border: 2px solid #25D366;
+    color: #25D366;
+    text-decoration: none;
+    padding: 9px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+.cta-whatsapp:hover {
+    background: #25D366;
+    color: #1E132C;
+}
+
+.about {
+    background: #bdd2ed;
+    padding: 40px 7%;
+    text-align: center;
+    line-height: 1.8;
+    color: #1F2937;
+}
+
+.about h2 {
+    margin-bottom: 15px;
+    font-size: 32px;
+}
+
+footer {
+    background: #2A1B3D;
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+    line-height: 2;
+}
+
+footer a {
+    color: #CBD5E1;
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: #FF5A5F;
+}
+
+@media(max-width: 850px) {
+    .logo { font-size: 40px; }
+    .logo p { font-size: 20px; }
+    nav a { font-size: 18px; margin-left: 15px; }
+    #installAppBtn { font-size: 14px; padding: 5px 10px; }
+    .hero { padding: 200px 20px 120px; }
+    .hero h1 { font-size: 32px; }
+    .half-popup { height: 88vh; padding: 20px 5%; }
+    .popup-grid { grid-template-columns: 1fr; gap: 16px; }
+    .main-popup-img { height: 170px; }
+    .sharing-price { font-size: 16px; }
+    .popup-features { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<header> 
+    <div class="logo">
+       🏨 AN Royal PG 
+       <p>Hostel & Hotel</p>
+    </div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="#" id="installAppBtn" class="hidden">📲 Install App</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <h1>Your Perfect PG in Hunasamaranahalli, Bangalore</h1>
+    <p>Premium, Comfortable & Safe Accommodation</p>
+    
+        
+    <p class="looking-text">Looking for PG</p>
+
+    <div class="btn-group">
+        <button class="open-btn" data-type="girls">Girls</button>
+        <button class="open-btn" data-type="boys">Boys</button>
+        <button class="open-btn" data-type="colive">Co-Live</button>
+    </div>
+
+    <div id="heroStatusMsg" class="status-notice hidden">Present not available</div>
+
+    <div>
+         why to choose us 
+
+    </div>
+    
+</section>
+
+
+<!-- Half-Screen Popup Modal with PG Branches, Images & Pricing -->
+<div class="popup-overlay hidden" id="popupOverlay">
+    <div class="half-popup">
+        <button class="close-popup" id="closePopup">&times;</button>
+
+        <!-- Branch Switcher Bar -->
+        <div class="branch-bar">
+            <span class="branch-bar-label">Select PG Branch:</span>
+            <div id="branchTabs" style="display:flex; gap:10px; flex-wrap:wrap;"></div>
+        </div>
+        
+        <div class="popup-grid">
+            <!-- Left Column: Room Images -->
+            <div class="popup-gallery">
+                <img id="mainPopupImg" class="main-popup-img" src="" alt="PG Room Preview">
+                <div class="thumb-row" id="thumbRow"></div>
+            </div>
+
+            <!-- Right Column: PG Info, Pricing & Actions -->
+            <div class="popup-details">
+                <div class="popup-header">
+                    <h2 id="popupTitle">PG Accommodation Details</h2>
+                    <div class="branch-location" id="branchLocation">📍 Hunasamaranahalli</div>
+                    <p id="popupSubtitle">Select a sharing option below to check rent and book a visit.</p>
+                </div>
+
+                <div id="unavailableBanner" class="unavailable-banner hidden">
+                    Present not available
+                </div>
+
+                <div id="bookingContent">
+                    <!-- 1, 2, 3 Sharing Options -->
+                    <div>
+                        <div class="sharing-label">Select Sharing Option (Includes Food & Wi-Fi)</div>
+                        <div class="sharing-grid" id="sharingGrid"></div>
+                    </div>
+
+                    <div class="popup-features" id="popupFeatures" style="margin-top: 12px;"></div>
+
+                    <div class="popup-actions" style="margin-top: 14px;">
+                        <a href="tel:+917019241617" class="cta-btn">📞 Call Now: +91 7019241617</a>
+                        <a id="whatsappLink" href="https://wa.me/917019241617" target="_blank" class="cta-whatsapp">💬 Enquire on WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="about" id="about">
+    <h2>About AN Royal PG</h2>
+    <p>
+        Managed by our proprietor Mahaboob Basha,
+        Royal PG Accommodations has been a trusted name in Bangalore North 
+        located in Hunasamaranahalli Area for the past 6 years. 
+        Starting with a single property, 
+        we have rapidly expanded to 6 thriving locations—a testament to our unwavering commitment to quality living spaces and delicious, hygienic food. 
+        At Royal PG, our reputation speaks for itself, offering residents a comfortable, reliable, and welcoming home away from home.
+    </p>
+</section>
+
+<footer id="contact" class="nav1">
+    <h2>Contact Us</h2>
+    <p><a href="tel:+917019241617">📞 +91 7019241617</a></p>  
+    <p><a href="https://wa.me/917019241617" target="_blank">💬 WhatsApp</a></p>
+    <p><a href="https://www.google.com/maps/place/Mazeen+Manzil/@13.1371504,77.6216156,18.75z/data=!4m15!1m8!3m7!1s0x3bae1930150f84f5:0x9a56d8ffe80962df!2sBharti+Nagar,+Hunasamaranahalli,+Karnataka!3b1!8m2!3d13.1387752!4d77.6199608!16s%2Fg%2F1hhlflmmt!3m5!1s0x3bae192661d30b47:0x5a9566a09eedf2a7!8m2!3d13.1368174!4d77.6219088!16s%2Fg%2F11pyc2q3v_?entry=ttu&g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D" target="_blank">📍 Hunasamaranahalli, Bangalore</a></p>
+    <p>© 2026 AN Royal PG. All Rights Reserved.</p>
+</footer>
+
+<script>
+// Set available: false on any PG branch to show "Present not available"
+const pgData = {
+    girls: [
+        {
+            available: true,
+            tabName: "1. AN Royal PG for Girls",
+            title: "👩 AN Royal PG for Girls - Branch 1",
+            location: "📍 Bharti Nagar, Hunasamaranahalli",
+            subtitle: "Flagship women's PG with biometric access, 24/7 warden, and homely South & North Indian meals.",
+            images: [
+                "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=800",
+                "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?w=800",
+                "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=800"
+            ],
+            sharingOptions: [
+                { type: "1 Sharing", price: "₹13,500", note: "Private Room" },
+                { type: "2 Sharing", price: "₹8,500", note: "Most Popular" },
+                { type: "3 Sharing", price: "₹7,000", note: "Budget Friendly" }
+            ],
+            features: [
+                "🔒 24/7 Biometric & Lady Warden",
+                "🍽️ 3 Times Hygienic Homely Food",
+                "📶 High-Speed Wi-Fi & Power Backup",
+                "🧺 Washing Machine & Daily Cleaning"
+            ]
+        },
+        {
+            available: true,
+            tabName: "2. AN Royal Premium PG for Ladies",
+            title: "👩 AN Royal Premium PG for Ladies - Branch 2",
+            location: "📍 Near Bus Stop, Hunasamaranahalli",
+            subtitle: "Modern, newly furnished rooms ideal for IT professionals & college students.",
+            images: [
+                "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?w=800",
+                "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=800",
+                "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=800"
+            ],
+            sharingOptions: [
+                { type: "1 Sharing", price: "₹14,000", note: "Balcony Room" },
+                { type: "2 Sharing", price: "₹9,000", note: "Spacious Twin" },
+                { type: "3 Sharing", price: "₹7,500", note: "Value Stay" }
+            ],
+            features: [
+                "📹 24/7 CCTV Surveillance",
+                "🚿 Attached Washrooms & Geyser",
+                "🍲 Self-Cooking Pantry Available",
+                "🚶 2 Mins Walk to Main Road"
+            ]
+        },
+        {
+            available: true,
+            tabName: "3. AN Royal Stays for Girls",
+            title: "👩 AN Royal Stays for Girls - Branch 3",
+            location: "📍 Airport Road Cross, Hunasamaranahalli",
+            subtitle: "Peaceful, well-ventilated rooms with study tables and dedicated dining hall.",
+            images: [
+                "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=800",
+                "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=800",
+                "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800"
+            ],
+            sharingOptions: [
+                { type: "1 Sharing", price: "₹12,500", note: "Single Occupancy" },
+                { type: "2 Sharing", price: "₹8,000", note: "Twin Sharing" },
+                { type: "3 Sharing", price: "₹6,500", note: "Student Special" }
+            ],
+            features: [
+                "📚 Dedicated Study Table & Wardrobe",
+                "💧 RO Drinking Water on Every Floor",
+                "🍽️ Nutritious Breakfast, Lunch & Dinner",
+                "⚡ 100% Generator Power Backup"
+            ]
+        },
+        {
+            available: true,
+            tabName: "4. AN Royal Nest for Girls",
+            title: "👩 AN Royal Nest for Girls - Branch 4",
+            location: "📍 Airport Road Cross, Hunasamaranahalli",
+            subtitle: "Peaceful, well-ventilated rooms with study tables and dedicated dining hall.",
+            images: [
+                "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=800",
+                "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=800",
+                "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800"
+            ],
+            sharingOptions: [
+                { type: "1 Sharing", price: "₹12,500", note: "Single Occupancy" },
+                { type: "2 Sharing", price: "₹8,000", note: "Twin Sharing" },
+                { type: "3 Sharing", price: "₹6,500", note: "Student Special" }
+            ],
+            features: [
+                "📚 Dedicated Study Table & Wardrobe",
+                "💧 RO Drinking Water on Every Floor",
+                "🍽️ Nutritious Breakfast, Lunch & Dinner",
+                "⚡ 100% Generator Power Backup"
+            ]
+        }
+    ],
+    boys: [
+        {
+            available: true,
+            tabName: " AN Royal PG for Gents ",
+            title: "👨 AN Royal PG for Gents - Branch 5",
+            location: "📍 Bharti Nagar, Hunasamaranahalli",
+            subtitle: "Spacious, well-ventilated 1, 2, and 3-sharing rooms for students & working professionals.",
+            images: [
+                "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=800",
+                "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=800",
+                "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800"
+            ],
+            sharingOptions: [
+                { type: "1 Sharing", price: "₹13,000", note: "Private Room" },
+                { type: "2 Sharing", price: "₹8,000", note: "Most Popular" },
+                { type: "3 Sharing", price: "₹6,500", note: "Budget Friendly" }
+            ],
+            features: [
+                "🛏️ Furnished Rooms & Attached Bath",
+                "🍽️ Nutritious Breakfast, Lunch & Dinner",
+                "🏍️ Dedicated Two-Wheeler Parking",
+                "📶 High-Speed Wi-Fi & 24/7 Hot Water"
+            ]
+        },
+        {
+            available: true,
+            tabName: " AN Royal Inn for Boys ",
+            title: "👨 AN Royal Inn for Boys- Branch 6",
+            location: "📍 Near Tech Park Shuttle Stop, Hunasamaranahalli",
+            subtitle: "Executive rooms with TV lounge, high-speed fiber internet, and terrace dining.",
+            images: [
+                "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800",
+                "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=800",
+                "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=800"
+            ],
+            sharingOptions: [
+                { type: "1 Sharing", price: "₹14,000", note: "Executive Single" },
+                { type: "2 Sharing", price: "₹8,500", note: "Premium Twin" },
+                { type: "3 Sharing", price: "₹7,000", note: "Comfort Triple" }
+            ],
+            features: [
+                "📺 Common Lounge & Smart TV",
+                "🧺 Automatic Washing Machines",
+                "🔒 Biometric Entry & CCTV",
+                "🍽️ Daily Variety Menu (Veg & Non-Veg)"
+            ]
+        }
+    ],
+    colive: [
+        {
+            available: false,
+            tabName: "1. AN Royal Co-Live & Studio",
+            title: "🤝 AN Royal Co-Live PG",
+            location: "📍 Mazeen Manzil, Hunasamaranahalli",
+            subtitle: "Modern, flexible, and private studio spaces designed for working professionals & couples.",
+            images: [
+                "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800",
+                "https://images.unsplash.com/photo-1560185007-cde436f6a4d0?w=800",
+                "https://images.unsplash.com/photo-1484154218962-a197022b5858?w=800"
+            ],
+            sharingOptions: [
+                { type: "1 Sharing", price: "₹15,000", note: "Private Studio" },
+                { type: "2 Sharing", price: "₹9,500", note: "Couple / Twin" },
+                { type: "3 Sharing", price: "₹7,500", note: "Spacious Suite" }
+            ],
+            features: [
+                "✨ Private Single & Double Suites",
+                "🧹 Professional Housekeeping",
+                "🍽️ Optional Meal Plans & Lounge",
+                "📍 Near Airport Road & Tech Parks"
+            ]
+        }
+    ]
+};
+
+const openButtons = document.querySelectorAll('.open-btn');
+const heroStatusMsg = document.getElementById('heroStatusMsg');
+const popupOverlay = document.getElementById('popupOverlay');
+const closePopup = document.getElementById('closePopup');
+const branchTabs = document.getElementById('branchTabs');
+const popupTitle = document.getElementById('popupTitle');
+const branchLocation = document.getElementById('branchLocation');
+const popupSubtitle = document.getElementById('popupSubtitle');
+const unavailableBanner = document.getElementById('unavailableBanner');
+const bookingContent = document.getElementById('bookingContent');
+const sharingGrid = document.getElementById('sharingGrid');
+const popupFeatures = document.getElementById('popupFeatures');
+const whatsappLink = document.getElementById('whatsappLink');
+const mainPopupImg = document.getElementById('mainPopupImg');
+const thumbRow = document.getElementById('thumbRow');
+
+function updateWhatsappMessage(branchTitle, sharingOption) {
+    const msg = `Hi AN Royal PG, I am interested in ${branchTitle} (${sharingOption.type} - ${sharingOption.price}/month). Please share availability.`;
+    whatsappLink.href = `https://wa.me/917019241617?text=${encodeURIComponent(msg)}`;
+}
+
+function renderBranchDetails(branch) {
+    popupTitle.textContent = branch.title;
+    branchLocation.textContent = branch.location;
+    popupSubtitle.textContent = branch.subtitle;
+
+    // Set main image
+    mainPopupImg.src = branch.images[0];
+
+    // Build clickable thumbnails
+    thumbRow.innerHTML = branch.images
+        .map((imgUrl, index) => `
+            <img src="${imgUrl}" 
+                 class="thumb-img ${index === 0 ? 'active' : ''}" 
+                 alt="Room thumbnail ${index + 1}">
+        `).join('');
+
+    const thumbs = thumbRow.querySelectorAll('.thumb-img');
+    thumbs.forEach(thumb => {
+        thumb.addEventListener('click', () => {
+            mainPopupImg.src = thumb.src;
+            thumbs.forEach(t => t.classList.remove('active'));
+            thumb.classList.add('active');
+        });
+    });
+
+    // Check branch availability
+    if (branch.available === false) {
+        unavailableBanner.classList.remove('hidden');
+        bookingContent.classList.add('hidden');
+        return;
+    }
+
+    unavailableBanner.classList.add('hidden');
+    bookingContent.classList.remove('hidden');
+
+    // Build 1, 2, and 3 Sharing Cards (default to 2 Sharing selected)
+    sharingGrid.innerHTML = branch.sharingOptions
+        .map((opt, index) => `
+            <div class="sharing-card ${index === 1 ? 'selected' : ''}" data-index="${index}">
+                <div class="sharing-type">${opt.type}</div>
+                <div class="sharing-price">${opt.price}<span>/mo</span></div>
+                <div class="sharing-note">${opt.note}</div>
+            </div>
+        `).join('');
+
+    updateWhatsappMessage(branch.title, branch.sharingOptions[1]);
+
+    const cards = sharingGrid.querySelectorAll('.sharing-card');
+    cards.forEach(card => {
+        card.addEventListener('click', () => {
+            cards.forEach(c => c.classList.remove('selected'));
+            card.classList.add('selected');
+            const selectedIndex = card.getAttribute('data-index');
+            updateWhatsappMessage(branch.title, branch.sharingOptions[selectedIndex]);
+        });
+    });
+
+    popupFeatures.innerHTML = branch.features
+        .map(item => `<div class="feature-box">${item}</div>`)
+        .join('');
+}
+
+openButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+        const type = btn.getAttribute('data-type');
+        const branches = pgData[type];
+
+        // If Co-Live is clicked and all Co-Live PGs are unavailable, show message on hero
+        if (type === 'colive' && branches.every(b => b.available === false)) {
+            heroStatusMsg.classList.remove('hidden');
+            return;
+        }
+
+        heroStatusMsg.classList.add('hidden');
+
+        branchTabs.innerHTML = branches
+            .map((branch, index) => `
+                <button class="branch-tab ${index === 0 ? 'active' : ''} ${branch.available === false ? 'unavailable-tab' : ''}" data-branch-index="${index}">
+                    ${branch.tabName}${branch.available === false ? ' (Not Available)' : ''}
+                </button>
+            `).join('');
+
+        const tabs = branchTabs.querySelectorAll('.branch-tab');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                const branchIdx = tab.getAttribute('data-branch-index');
+                renderBranchDetails(branches[branchIdx]);
+            });
+        });
+
+        renderBranchDetails(branches[0]);
+        popupOverlay.classList.remove('hidden');
+    });
+});
+
+closePopup.addEventListener('click', () => {
+    popupOverlay.classList.add('hidden');
+});
+
+popupOverlay.addEventListener('click', (e) => {
+    if (e.target === popupOverlay) {
+        popupOverlay.classList.add('hidden');
+    }
+});
+
+// Register Service Worker for App Mode
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+            .then(() => console.log('AN Royal PG App Ready'))
+            .catch(err => console.log('SW Error:', err));
+    });
+}
+
+// Handle "Install App" Button Prompt
+let deferredPrompt;
+const installBtn = document.getElementById('installAppBtn');
+
+window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    installBtn.classList.remove('hidden');
+});
+
+installBtn.addEventListener('click', async (e) => {
+    e.preventDefault();
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    if (outcome === 'accepted') {
+        installBtn.classList.add('hidden');
+    }
+    deferredPrompt = null;
+});
+</script>
+</body>
+</html>
